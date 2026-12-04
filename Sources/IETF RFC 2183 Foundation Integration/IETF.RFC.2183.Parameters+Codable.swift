@@ -1,4 +1,4 @@
-public import RFC_2183
+public import IETF_RFC_2183
 import RFC_5322
 import RFC_5322_Foundation_Integration
 

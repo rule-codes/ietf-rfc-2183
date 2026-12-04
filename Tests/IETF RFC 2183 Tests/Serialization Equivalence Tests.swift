@@ -1,5 +1,5 @@
 #if Coder
-    import RFC_2183
+    import IETF_RFC_2183
     import ASCII
     import Binary
     import Byte
@@ -31,7 +31,7 @@
             func `the scalar parameters serialize to their raw text`() throws {
                 #expect([Byte](IETF.RFC.`2183`.DispositionType.formData) == [Byte](utf8: "form-data"))
                 #expect([Byte](try IETF.RFC.`2183`.Filename("photo.jpg")) == [Byte](utf8: "photo.jpg"))
-                #expect([Byte](try IETF.RFC.`2183`.Size(bytes: 1024)) == [Byte](utf8: "1024"))
+                #expect([Byte](IETF.RFC.`2183`.Size(bytes: 1024)) == [Byte](utf8: "1024"))
                 #expect([Byte](IETF.RFC.`2183`.ParameterName.creationDate) == [Byte](utf8: "creation-date"))
             }
 

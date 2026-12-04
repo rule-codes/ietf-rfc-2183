@@ -88,29 +88,42 @@ extension IETF.RFC.`2183`.ContentDisposition.Fields {
         var parameters = IETF.RFC.`2183`.Parameters()
 
         if let filename = raw[IETF.RFC.`2183`.ParameterName.filename.description] {
-            parameters.filename = try? IETF.RFC.`2183`.Filename(filename)
+            do throws(IETF.RFC.`2183`.Filename.Error) {
+                parameters.filename = try IETF.RFC.`2183`.Filename(filename)
+            } catch {}
         }
         if let creationDate = raw[IETF.RFC.`2183`.ParameterName.creationDate.description] {
-            parameters.creationDate = try? IETF.RFC.`5322`.DateTime(creationDate)
+            do throws(IETF.RFC.`5322`.DateTime.Error) {
+                parameters.creationDate = try IETF.RFC.`5322`.DateTime(creationDate)
+            } catch {}
         }
         if let modificationDate = raw[IETF.RFC.`2183`.ParameterName.modificationDate.description] {
-            parameters.modificationDate = try? IETF.RFC.`5322`.DateTime(modificationDate)
+            do throws(IETF.RFC.`5322`.DateTime.Error) {
+                parameters.modificationDate = try IETF.RFC.`5322`.DateTime(modificationDate)
+            } catch {}
         }
         if let readDate = raw[IETF.RFC.`2183`.ParameterName.readDate.description] {
-            parameters.readDate = try? IETF.RFC.`5322`.DateTime(readDate)
+            do throws(IETF.RFC.`5322`.DateTime.Error) {
+                parameters.readDate = try IETF.RFC.`5322`.DateTime(readDate)
+            } catch {}
         }
         if let size = raw[IETF.RFC.`2183`.ParameterName.size.description] {
-            parameters.size = try? IETF.RFC.`2183`.Size(size)
+            do throws(IETF.RFC.`2183`.Size.Error) {
+                parameters.size = try IETF.RFC.`2183`.Size(size)
+            } catch {}
         }
         if let name = raw[IETF.RFC.`2183`.ParameterName.name.description] {
-            parameters.name = try? IETF.RFC.`2183`.ParameterValue(name)
+            do throws(IETF.RFC.`2183`.ParameterValue.Error) {
+                parameters.name = try IETF.RFC.`2183`.ParameterValue(name)
+            } catch {}
         }
 
         for (key, value) in raw {
             guard let name = IETF.RFC.`2183`.ParameterName(rawValue: key) else { continue }
             guard !known.contains(name) else { continue }
-            guard let value = try? IETF.RFC.`2183`.ParameterValue(value) else { continue }
-            parameters.extensionParameters[name] = value
+            do throws(IETF.RFC.`2183`.ParameterValue.Error) {
+                parameters.extensionParameters[name] = try IETF.RFC.`2183`.ParameterValue(value)
+            } catch {}
         }
 
         return parameters

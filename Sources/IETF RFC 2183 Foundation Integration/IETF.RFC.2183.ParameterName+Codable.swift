@@ -1,15 +1,15 @@
-public import RFC_2183
+public import IETF_RFC_2183
 
-extension IETF.RFC.`2183`.Size: Encodable, Decodable {
+extension IETF.RFC.`2183`.ParameterName: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
-        let value = try container.decode(Int.self)
-        try self.init(bytes: value)
+        let string = try container.decode(String.self)
+        try self.init(string)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
-        try container.encode(bytes)
+        try container.encode(rawValue)
     }
 }
