@@ -23,7 +23,7 @@ extension IETF.RFC.`2183` {
 extension IETF.RFC.`2183`.Size {
 
     /// Generic, so that an integer literal selects `init(bytes: Cardinal)`.
-    @available(*, deprecated, message: "rewrite: init(bytes: Cardinal(UInt($0)))")
+    @available(*, deprecated, message: "rewrite: .init(bytes: Cardinal(UInt($0)))")
     @_disfavoredOverload
     public init(bytes: some BinaryInteger) throws(Error) {
         let bytes = Int(clamping: bytes)
