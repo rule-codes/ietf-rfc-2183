@@ -56,10 +56,13 @@ extension IETF.RFC.`2183`.DispositionType {
         switch IETF.RFC.`2183`.Token.validate(bytes) {
         case .none:
             self.init(__unchecked: (), rawValue: String(decoding: bytes, as: UTF8.self))
+
         case .some(.empty):
             throw Error.empty
+
         case .some(.notASCII):
             throw Error.notASCII(String(decoding: bytes, as: UTF8.self))
+
         case .some(.invalidCharacter(let code)):
             throw Error.invalidCharacter(String(decoding: bytes, as: UTF8.self), code: code)
         }

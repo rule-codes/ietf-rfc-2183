@@ -73,6 +73,7 @@ extension IETF.RFC.`2183`.ContentDisposition {
             switch error {
             case .empty:
                 throw Error.emptyDispositionType
+
             case .notASCII, .invalidCharacter:
                 throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
             }
