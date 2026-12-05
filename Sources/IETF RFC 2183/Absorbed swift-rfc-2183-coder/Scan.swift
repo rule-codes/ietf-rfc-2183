@@ -42,7 +42,10 @@
         }
 
         static func isTokenCharacter(_ byte: Byte) -> Bool {
-            guard let code = try? ASCII.Code(byte) else {
+            let code: ASCII.Code
+            do throws(ASCII.Code.Error) {
+                code = try ASCII.Code(byte)
+            } catch {
                 return false
             }
             return code.isVisible && !specials.contains(code)

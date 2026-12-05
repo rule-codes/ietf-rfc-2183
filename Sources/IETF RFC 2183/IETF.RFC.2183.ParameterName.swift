@@ -18,11 +18,19 @@ extension IETF.RFC.`2183` {
 extension IETF.RFC.`2183`.ParameterName: Hashable {
 
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(rawValue.lowercased())
+        hasher.combine(folded)
     }
 
     public static func == (lhs: IETF.RFC.`2183`.ParameterName, rhs: IETF.RFC.`2183`.ParameterName) -> Bool {
-        lhs.rawValue.lowercased() == rhs.rawValue.lowercased()
+        lhs.folded == rhs.folded
+    }
+}
+
+extension IETF.RFC.`2183`.ParameterName {
+
+    /// The name in lower case: names compare without regard to case (RFC 2183 §2).
+    var folded: String {
+        rawValue.lowercased()
     }
 }
 

@@ -1,6 +1,6 @@
 import Foundation
-import RFC_2183
-import RFC_2183_Foundation_Integration
+import IETF_RFC_2183
+import IETF_RFC_2183_Foundation_Integration
 import RFC_5322
 import RFC_5322_Foundation_Integration
 import Testing
@@ -20,12 +20,19 @@ struct `IETF.RFC.2183+Codable Tests` {
 
     @Test
     func `a size codes as its octet count`() throws {
-        let size = try IETF.RFC.`2183`.Size(bytes: 1024)
+        let size = IETF.RFC.`2183`.Size(bytes: 1024)
 
         let encoded = try JSONEncoder().encode(size)
 
         #expect(String(decoding: encoded, as: UTF8.self) == "1024")
         #expect(try JSONDecoder().decode(IETF.RFC.`2183`.Size.self, from: encoded) == size)
+    }
+
+    @Test
+    func `a negative size is refused`() {
+        #expect(throws: IETF.RFC.`2183`.Size.Error.negative(-1)) {
+            try JSONDecoder().decode(IETF.RFC.`2183`.Size.self, from: Data("-1".utf8))
+        }
     }
 
     @Test
@@ -35,7 +42,7 @@ struct `IETF.RFC.2183+Codable Tests` {
             parameters: .init(
                 filename: try IETF.RFC.`2183`.Filename("report.pdf"),
                 creationDate: try IETF.RFC.`5322`.DateTime("Mon, 1 Jan 2024 12:00:00 +0000"),
-                size: try IETF.RFC.`2183`.Size(bytes: 1024),
+                size: IETF.RFC.`2183`.Size(bytes: 1024),
                 name: try IETF.RFC.`2183`.ParameterValue("document"),
                 extensionParameters: [try IETF.RFC.`2183`.ParameterName("x-token"): try IETF.RFC.`2183`.ParameterValue("abc")]
             )

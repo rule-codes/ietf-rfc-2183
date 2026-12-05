@@ -11,12 +11,26 @@ extension IETF.RFC.`2183` {
             self.bytes = bytes
         }
 
-        public init(bytes: Int) throws(Error) {
-            guard bytes >= 0 else {
-                throw Error.negative(bytes)
-            }
-            self.init(__unchecked: bytes)
+        /// A size of `bytes` octets. A count above `Int.max` stops the program.
+        public init(bytes: Cardinal) {
+            let count = Int(bitPattern: bytes)
+            precondition(count >= 0, "a size above Int.max octets")
+            self.init(__unchecked: count)
         }
+    }
+}
+
+extension IETF.RFC.`2183`.Size {
+
+    /// Generic, so that an integer literal selects `init(bytes: Cardinal)`.
+    @available(*, deprecated, message: "rewrite: .init(bytes: Cardinal(UInt($0)))")
+    @_disfavoredOverload
+    public init(bytes: some BinaryInteger) throws(Error) {
+        let bytes = Int(clamping: bytes)
+        guard bytes >= 0 else {
+            throw Error.negative(bytes)
+        }
+        self.init(__unchecked: bytes)
     }
 }
 

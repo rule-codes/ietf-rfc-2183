@@ -1,6 +1,6 @@
-public import RFC_2183
+public import IETF_RFC_2183
 
-extension IETF.RFC.`2183`.ParameterValue: Encodable, Decodable {
+extension IETF.RFC.`2183`.DispositionType: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()

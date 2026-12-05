@@ -1,5 +1,5 @@
 import Byte
-import RFC_2183
+import IETF_RFC_2183
 import Testing
 
 @Suite

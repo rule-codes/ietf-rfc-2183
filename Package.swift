@@ -13,12 +13,12 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 2183",
-            targets: ["RFC 2183"]
+            name: "IETF RFC 2183",
+            targets: ["IETF RFC 2183"]
         ),
         .library(
-            name: "RFC 2183 Foundation Integration",
-            targets: ["RFC 2183 Foundation Integration"]
+            name: "IETF RFC 2183 Foundation Integration",
+            targets: ["IETF RFC 2183 Foundation Integration"]
         ),
     ],
     traits: [
@@ -38,6 +38,7 @@ let package = Package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/cursor", branch: "main"),
         .package(
@@ -66,7 +67,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 2183",
+            name: "IETF RFC 2183",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
@@ -77,12 +78,13 @@ let package = Package(
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Binary", package: "binary"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(
-            name: "RFC 2183 Foundation Integration",
+            name: "IETF RFC 2183 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 2183"),
+                .target(name: "IETF RFC 2183"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(
                     name: "RFC 5322 Foundation Integration",
@@ -91,9 +93,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2183 Tests",
+            name: "IETF RFC 2183 Tests",
             dependencies: [
-                .target(name: "RFC 2183"),
+                .target(name: "IETF RFC 2183"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
@@ -103,10 +105,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 2183 Foundation Integration Tests",
+            name: "IETF RFC 2183 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 2183"),
-                .target(name: "RFC 2183 Foundation Integration"),
+                .target(name: "IETF RFC 2183"),
+                .target(name: "IETF RFC 2183 Foundation Integration"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(
                     name: "RFC 5322 Foundation Integration",

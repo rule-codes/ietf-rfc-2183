@@ -1,5 +1,5 @@
 import Byte
-import RFC_2183
+import IETF_RFC_2183
 import RFC_5322
 import Testing
 
@@ -21,7 +21,7 @@ struct `IETF.RFC.2183.ContentDisposition Tests` {
             try IETF.RFC.`2183`.ContentDisposition(#"attachment; filename="report.pdf"; size=1048576"#)
                 == .attachment(
                     filename: try IETF.RFC.`2183`.Filename("report.pdf"),
-                    size: try IETF.RFC.`2183`.Size(bytes: 1_048_576)
+                    size: IETF.RFC.`2183`.Size(bytes: 1_048_576)
                 )
         )
     }

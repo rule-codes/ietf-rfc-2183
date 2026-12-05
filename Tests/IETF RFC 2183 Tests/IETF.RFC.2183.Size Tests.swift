@@ -1,20 +1,13 @@
 import Byte
-import RFC_2183
+import IETF_RFC_2183
 import Testing
 
 @Suite
 struct `IETF.RFC.2183.Size Tests` {
 
     @Test
-    func `a negative size is refused`() {
-        #expect(throws: IETF.RFC.`2183`.Size.Error.negative(-1)) {
-            try IETF.RFC.`2183`.Size(bytes: -1)
-        }
-    }
-
-    @Test
     func `sizes order by octet count`() throws {
-        #expect(try IETF.RFC.`2183`.Size(bytes: 1) < IETF.RFC.`2183`.Size(bytes: 2))
+        #expect(IETF.RFC.`2183`.Size(bytes: 1) < IETF.RFC.`2183`.Size(bytes: 2))
     }
 
     @Test
