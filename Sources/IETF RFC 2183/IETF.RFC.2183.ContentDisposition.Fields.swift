@@ -1,4 +1,4 @@
-import RFC_5322
+import IETF_RFC_5322
 
 extension IETF.RFC.`2183`.ContentDisposition {
     enum Fields {

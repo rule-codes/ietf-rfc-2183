@@ -1,6 +1,6 @@
 public import IETF_RFC_2183
-import RFC_5322
-import RFC_5322_Foundation_Integration
+import IETF_RFC_5322
+import IETF_RFC_5322_Foundation_Integration
 
 extension IETF.RFC.`2183`.Parameters: Encodable, Decodable {
 

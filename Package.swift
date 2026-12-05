@@ -72,7 +72,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
@@ -85,9 +85,9 @@ let package = Package(
             name: "IETF RFC 2183 Foundation Integration",
             dependencies: [
                 .target(name: "IETF RFC 2183"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(
-                    name: "RFC 5322 Foundation Integration",
+                    name: "IETF RFC 5322 Foundation Integration",
                     package: "ietf-rfc-5322"
                 ),
             ]
@@ -98,7 +98,7 @@ let package = Package(
                 .target(name: "IETF RFC 2183"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Binary", package: "binary"),
@@ -109,9 +109,9 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 2183"),
                 .target(name: "IETF RFC 2183 Foundation Integration"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(
-                    name: "RFC 5322 Foundation Integration",
+                    name: "IETF RFC 5322 Foundation Integration",
                     package: "ietf-rfc-5322"
                 ),
             ]

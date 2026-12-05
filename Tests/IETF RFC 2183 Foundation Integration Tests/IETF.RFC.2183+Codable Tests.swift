@@ -1,8 +1,8 @@
 import Foundation
 import IETF_RFC_2183
 import IETF_RFC_2183_Foundation_Integration
-import RFC_5322
-import RFC_5322_Foundation_Integration
+import IETF_RFC_5322
+import IETF_RFC_5322_Foundation_Integration
 import Testing
 
 @Suite

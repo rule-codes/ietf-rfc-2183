@@ -1,6 +1,6 @@
 import Byte
 import IETF_RFC_2183
-import RFC_5322
+import IETF_RFC_5322
 import Testing
 
 @Suite
