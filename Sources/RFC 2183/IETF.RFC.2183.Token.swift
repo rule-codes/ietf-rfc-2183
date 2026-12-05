@@ -35,7 +35,7 @@ extension IETF.RFC.`2183`.Token {
         .rightParenthesis,
         .lessThanSign,
         .greaterThanSign,
-        .atSign,
+        .commercialAt,
         .comma,
         .semicolon,
         .colon,

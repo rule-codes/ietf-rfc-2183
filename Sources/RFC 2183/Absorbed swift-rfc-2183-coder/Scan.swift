@@ -53,7 +53,7 @@
             .rightParenthesis,
             .lessThanSign,
             .greaterThanSign,
-            .atSign,
+            .commercialAt,
             .comma,
             .semicolon,
             .colon,
