@@ -1,6 +1,6 @@
 # ietf-rfc-2183
 
-Use this package when you read or write a `Content-Disposition` header field, for a MIME attachment, an inline part or a form field. Start from `IETF.RFC.`2183`.ContentDisposition`. Parameter values here are US-ASCII only. For non-ASCII filenames encoded with RFC 2231, use swift-rfc-2231. For whole multipart/form-data bodies, use swift-rfc-7578. For `Codable`, add the `IETF RFC 2183 Foundation Integration` product.
+Use this package when you read or write a `Content-Disposition` header field, for a MIME attachment, an inline part or a form field. Start from `IETF.RFC.`2183`.ContentDisposition`. Parameter values here are US-ASCII only. For non-ASCII filenames encoded with RFC 2231, use ietf-rfc-2231. For whole multipart/form-data bodies, use ietf-rfc-7578. For `Codable`, add the `IETF RFC 2183 Foundation Integration` product.
 
 ## Laws
 
