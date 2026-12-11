@@ -11,7 +11,7 @@
 
             @Test
             func `parses an attachment with a quoted filename`() throws {
-                var input: ArraySlice<Byte> = "attachment; filename=\"document.pdf\""
+                var input = [Byte](utf8: "attachment; filename=\"document.pdf\"")[...]
 
                 let disposition = try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)
 
@@ -21,17 +21,17 @@
 
             @Test
             func `stops at the line break`() throws {
-                var input: ArraySlice<Byte> = "inline\r\nContent-Type: text/plain"
+                var input = [Byte](utf8: "inline\r\nContent-Type: text/plain")[...]
 
                 let disposition = try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)
 
                 #expect(disposition.type == .inline)
-                #expect(input == "\r\nContent-Type: text/plain")
+                #expect(input == [Byte](utf8: "\r\nContent-Type: text/plain")[...])
             }
 
             @Test
             func `a semicolon inside a quoted value does not split the parameter`() throws {
-                var input: ArraySlice<Byte> = "attachment; filename=\"a;b.txt\""
+                var input = [Byte](utf8: "attachment; filename=\"a;b.txt\"")[...]
 
                 let disposition = try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)
 
@@ -49,7 +49,7 @@
                 try IETF.RFC.`2183`.ContentDisposition.coder.serialize(disposition, into: &bytes)
                 #expect(
                     bytes
-                        == #"attachment; filename="file\"with\"quotes.txt""#
+                        == [Byte](utf8: #"attachment; filename="file\"with\"quotes.txt""#)
                 )
                 #expect(try IETF.RFC.`2183`.ContentDisposition(ascii: bytes) == disposition)
             }
@@ -63,7 +63,7 @@
 
                 var bytes: [Byte] = []
                 try IETF.RFC.`2183`.ContentDisposition.coder.serialize(disposition, into: &bytes)
-                #expect(bytes == #"form-data; name="a\\b""#)
+                #expect(bytes == [Byte](utf8: #"form-data; name="a\\b""#))
                 #expect(try IETF.RFC.`2183`.ContentDisposition(ascii: bytes) == disposition)
             }
 
@@ -82,7 +82,7 @@
 
             @Test
             func `an empty disposition type is refused`() {
-                var input: ArraySlice<Byte> = "; filename=\"x.txt\""
+                var input = [Byte](utf8: "; filename=\"x.txt\"")[...]
 
                 #expect(throws: IETF.RFC.`2183`.ContentDisposition.Error.emptyDispositionType) {
                     try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)

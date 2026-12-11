@@ -17,7 +17,7 @@
                 #expect(size.rawValue == "524288")
                 var bytes: [Byte] = []
                 try IETF.RFC.`2183`.Size.coder.serialize(size, into: &bytes)
-                #expect(bytes == "524288")
+                #expect(bytes == [Byte](utf8: "524288"))
             }
 
             @Test
@@ -29,10 +29,10 @@
 
             @Test
             func `the coder stops at the first non-digit`() throws {
-                var input: ArraySlice<Byte> = "42; name=\"x\""
+                var input = [Byte](utf8: "42; name=\"x\"")[...]
 
                 #expect(try IETF.RFC.`2183`.Size.coder.parse(&input).bytes == 42)
-                #expect(input == "; name=\"x\"")
+                #expect(input == [Byte](utf8: "; name=\"x\"")[...])
             }
         }
     }

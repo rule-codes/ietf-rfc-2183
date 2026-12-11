@@ -11,36 +11,36 @@
 
             @Test
             func `the coder reads the token before the parameters`() throws {
-                var input: ArraySlice<Byte> = "attachment; filename=\"a.txt\""
+                var input = [Byte](utf8: "attachment; filename=\"a.txt\"")[...]
 
                 #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&input) == .attachment)
-                #expect(input == "; filename=\"a.txt\"")
+                #expect(input == [Byte](utf8: "; filename=\"a.txt\"")[...])
             }
 
             @Test
             func `the coder stops at a space`() throws {
-                var input: ArraySlice<Byte> = "inline text"
+                var input = [Byte](utf8: "inline text")[...]
 
                 #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&input) == .inline)
-                #expect(input == " text")
+                #expect(input == [Byte](utf8: " text")[...])
             }
 
             @Test
             func `an extension token is accepted as written`() throws {
-                var input: ArraySlice<Byte> = "X-Custom\r\n"
+                var input = [Byte](utf8: "X-Custom\r\n")[...]
 
                 #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&input).rawValue == "X-Custom")
-                #expect(input == "\r\n")
+                #expect(input == [Byte](utf8: "\r\n")[...])
             }
 
             @Test
             func `a missing token restores the cursor`() {
-                var input: ArraySlice<Byte> = "; filename=\"a.txt\""
+                var input = [Byte](utf8: "; filename=\"a.txt\"")[...]
 
                 #expect(throws: IETF.RFC.`2183`.DispositionType.Error.empty) {
                     try IETF.RFC.`2183`.DispositionType.coder.parse(&input)
                 }
-                #expect(input == "; filename=\"a.txt\"")
+                #expect(input == [Byte](utf8: "; filename=\"a.txt\"")[...])
             }
 
             @Test
@@ -49,7 +49,7 @@
                 try IETF.RFC.`2183`.DispositionType.coder.serialize(IETF.RFC.`2183`.DispositionType.formData, into: &bytes)
                 var encoded = bytes[...]
 
-                #expect(encoded == "form-data")
+                #expect(encoded == [Byte](utf8: "form-data")[...])
                 #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&encoded) == .formData)
                 #expect(encoded.isEmpty)
             }

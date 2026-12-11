@@ -11,40 +11,40 @@
 
             @Test
             func `the coder stops at the semicolon and leaves the rest`() throws {
-                var input: ArraySlice<Byte> = "report.pdf; size=1024"
+                var input = [Byte](utf8: "report.pdf; size=1024")[...]
 
                 let filename = try IETF.RFC.`2183`.Filename.coder.parse(&input)
 
                 #expect(filename.rawValue == "report.pdf")
-                #expect(input == "; size=1024")
+                #expect(input == [Byte](utf8: "; size=1024")[...])
             }
 
             @Test
             func `the coder stops at the line break`() throws {
-                var input: ArraySlice<Byte> = "photo.jpg\r\nContent-Type: image/jpeg"
+                var input = [Byte](utf8: "photo.jpg\r\nContent-Type: image/jpeg")[...]
 
                 #expect(try IETF.RFC.`2183`.Filename.coder.parse(&input).rawValue == "photo.jpg")
-                #expect(input == "\r\nContent-Type: image/jpeg")
+                #expect(input == [Byte](utf8: "\r\nContent-Type: image/jpeg")[...])
             }
 
             @Test
             func `an unsafe filename restores the cursor`() {
-                var input: ArraySlice<Byte> = "../etc/passwd; size=1"
+                var input = [Byte](utf8: "../etc/passwd; size=1")[...]
 
                 #expect(throws: IETF.RFC.`2183`.Filename.Error.containsPathTraversal("../etc/passwd")) {
                     try IETF.RFC.`2183`.Filename.coder.parse(&input)
                 }
-                #expect(input == "../etc/passwd; size=1")
+                #expect(input == [Byte](utf8: "../etc/passwd; size=1")[...])
             }
 
             @Test
             func `an empty filename restores the cursor`() {
-                var input: ArraySlice<Byte> = "; size=1"
+                var input = [Byte](utf8: "; size=1")[...]
 
                 #expect(throws: IETF.RFC.`2183`.Filename.Error.empty) {
                     try IETF.RFC.`2183`.Filename.coder.parse(&input)
                 }
-                #expect(input == "; size=1")
+                #expect(input == [Byte](utf8: "; size=1")[...])
             }
 
             @Test
@@ -55,7 +55,7 @@
                 try IETF.RFC.`2183`.Filename.coder.serialize(filename, into: &bytes)
                 var encoded = bytes[...]
 
-                #expect(encoded == "my document.pdf")
+                #expect(encoded == [Byte](utf8: "my document.pdf")[...])
                 #expect(try IETF.RFC.`2183`.Filename.coder.parse(&encoded) == filename)
                 #expect(encoded.isEmpty)
             }
