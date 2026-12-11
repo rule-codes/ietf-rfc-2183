@@ -28,7 +28,6 @@ extension IETF.RFC.`2183`.ParameterName: Hashable {
 
 extension IETF.RFC.`2183`.ParameterName {
 
-    /// The name in lower case: names compare without regard to case (RFC 2183 §2).
     var folded: String {
         rawValue.lowercased()
     }

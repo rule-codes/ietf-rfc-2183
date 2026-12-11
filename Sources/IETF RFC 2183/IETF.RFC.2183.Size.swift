@@ -11,7 +11,6 @@ extension IETF.RFC.`2183` {
             self.bytes = bytes
         }
 
-        /// A size of `bytes` octets. A count above `Int.max` stops the program.
         public init(bytes: Cardinal) {
             let count = Int(bitPattern: bytes)
             precondition(count >= 0, "a size above Int.max octets")
