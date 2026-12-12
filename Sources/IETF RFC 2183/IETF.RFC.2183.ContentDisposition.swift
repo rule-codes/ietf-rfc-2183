@@ -50,21 +50,23 @@ extension IETF.RFC.`2183`.ContentDisposition {
 extension IETF.RFC.`2183`.ContentDisposition {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try self.init(validating: String(string))
     }
 
+    @inlinable
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
+        try self.init(validating: String(decoding: bytes, as: UTF8.self))
+    }
 
-        for byte in bytes {
-            do throws(ASCII.Code.Error) {
-                _ = try ASCII.Code(byte)
-            } catch {
-                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
-            }
+    @usableFromInline
+    init(validating text: String) throws(Error) {
+
+        guard text.utf8.allSatisfy({ $0 < 0x80 }) else {
+            throw Error.invalidFormat(text)
         }
 
-        let segments = Fields.segments(String(decoding: bytes, as: UTF8.self))
+        let segments = Fields.segments(text)
 
         let type: IETF.RFC.`2183`.DispositionType
         do throws(IETF.RFC.`2183`.DispositionType.Error) {
@@ -75,7 +77,7 @@ extension IETF.RFC.`2183`.ContentDisposition {
                 throw Error.emptyDispositionType
 
             case .notASCII, .invalidCharacter:
-                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
+                throw Error.invalidFormat(text)
             }
         }
 

@@ -44,10 +44,15 @@ extension IETF.RFC.`2183`.ParameterValue {
         self.init(__unchecked: (), rawValue: String(string))
     }
 
+    @inlinable
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        try Self.validate(bytes)
-        self.init(__unchecked: (), rawValue: String(decoding: bytes, as: UTF8.self))
+        try self.init(validating: String(decoding: bytes, as: UTF8.self))
+    }
+
+    @usableFromInline
+    init(validating string: String) throws(Error) {
+        try self.init(string)
     }
 
     static func validate<Bytes: Swift::Collection>(_ bytes: Bytes) throws(Error)

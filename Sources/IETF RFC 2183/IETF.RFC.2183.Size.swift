@@ -29,10 +29,21 @@ extension IETF.RFC.`2183`.Size {
 extension IETF.RFC.`2183`.Size {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.lazy.map(Byte.init(bitPattern:)))
+        try self.init(digits: string.utf8.lazy.map(Byte.init(bitPattern:)))
     }
 
+    @inlinable
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
+    where Bytes.Element == Byte {
+        try self.init(validating: String(decoding: bytes, as: UTF8.self))
+    }
+
+    @usableFromInline
+    init(validating string: String) throws(Error) {
+        try self.init(string)
+    }
+
+    init<Bytes: Swift::Collection>(digits bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         guard !bytes.isEmpty else {
             throw Error.invalidFormat("")
