@@ -40,10 +40,17 @@ extension IETF.RFC.`2183`.Filename: CustomStringConvertible {
 extension IETF.RFC.`2183`.Filename {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try Self.validate(string.utf8.lazy.map(Byte.init(bitPattern:)))
+        try self.init(checking: String(string))
     }
 
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
+    where Bytes.Element == Byte {
+        try Self.validate(bytes)
+        try self.init(checking: String(decoding: bytes, as: UTF8.self))
+    }
+
+    static func validate<Bytes: Swift::Collection>(_ bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
 
         guard !bytes.isEmpty else {
@@ -65,9 +72,9 @@ extension IETF.RFC.`2183`.Filename {
                 )
             }
         }
+    }
 
-        let value = String(decoding: bytes, as: UTF8.self)
-
+    init(checking value: String) throws(Error) {
         guard !value.contains("..") else {
             throw Error.containsPathTraversal(value)
         }

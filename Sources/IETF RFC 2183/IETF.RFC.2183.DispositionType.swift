@@ -54,15 +54,22 @@ extension IETF.RFC.`2183`.DispositionType: CustomStringConvertible {
 extension IETF.RFC.`2183`.DispositionType {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try Self.validate(string.utf8.lazy.map(Byte.init(bitPattern:)))
+        self.init(__unchecked: (), rawValue: String(string))
     }
 
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
+        try Self.validate(bytes)
+        self.init(__unchecked: (), rawValue: String(decoding: bytes, as: UTF8.self))
+    }
+
+    static func validate<Bytes: Swift::Collection>(_ bytes: Bytes) throws(Error)
+    where Bytes.Element == Byte {
 
         switch IETF.RFC.`2183`.Token.validate(bytes) {
         case .none:
-            self.init(__unchecked: (), rawValue: String(decoding: bytes, as: UTF8.self))
+            return
 
         case .some(.empty):
             throw Error.empty
