@@ -29,25 +29,31 @@ extension IETF.RFC.`2183`.Size {
 extension IETF.RFC.`2183`.Size {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try self.init(ascii: string.utf8.lazy.map(Byte.init(bitPattern:)))
     }
 
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        let string = String(decoding: bytes, as: UTF8.self)
+        guard !bytes.isEmpty else {
+            throw Error.invalidFormat("")
+        }
+        var value = 0
         for byte in bytes {
             let code: ASCII.Code
             do throws(ASCII.Code.Error) {
                 code = try ASCII.Code(byte)
             } catch {
-                throw Error.invalidFormat(string)
+                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
             }
             guard code.isDigit else {
-                throw Error.invalidFormat(string)
+                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
             }
-        }
-        guard let value = Int(string) else {
-            throw Error.invalidFormat(string)
+            let (shifted, high) = value.multipliedReportingOverflow(by: 10)
+            let (sum, carry) = shifted.addingReportingOverflow(Int(byte.underlying &- 0x30))
+            guard !high, !carry else {
+                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
+            }
+            value = sum
         }
         self.init(__unchecked: value)
     }
