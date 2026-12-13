@@ -16,7 +16,7 @@ struct `IETF.RFC.2183.ParameterValue Tests` {
 
     @Test
     func `RFC 2045 §5.1: an empty quoted-string is a value`() throws {
-        #expect(try IETF.RFC.`2183`.ParameterValue("").rawValue == "")
+        #expect(try IETF.RFC.`2183`.ParameterValue("") == IETF.RFC.`2183`.ParameterValue(rawValue: ""))
     }
 
     @Test
