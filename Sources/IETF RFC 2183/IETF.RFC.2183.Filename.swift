@@ -80,15 +80,20 @@ extension IETF.RFC.`2183`.Filename {
     }
 
     init(checking value: String) throws(Error) {
-        guard !value.contains("..") else {
+        let dot = UInt8(ascii: ".")
+        let slash = UInt8(ascii: "/")
+        let backslash = UInt8(ascii: "\\")
+        let bytes = value.utf8
+
+        guard !zip(bytes, bytes.dropFirst()).contains(where: { $0 == dot && $1 == dot }) else {
             throw Error.containsPathTraversal(value)
         }
 
-        guard !value.contains("/"), !value.contains("\\") else {
+        guard !bytes.contains(slash), !bytes.contains(backslash) else {
             throw Error.containsPathSeparator(value)
         }
 
-        guard !value.hasPrefix("/"), !value.hasPrefix("\\") else {
+        guard bytes.first != slash, bytes.first != backslash else {
             throw Error.isAbsolutePath(value)
         }
 
