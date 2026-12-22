@@ -37,7 +37,7 @@
 
             @Test
             func `a Content-Disposition header carries the rendered field body`() throws {
-                let header = try IETF.RFC.`5322`.Header(IETF.RFC.`2183`.ContentDisposition.inline())
+                let header = try IETF.RFC.`2183`.ContentDisposition.inline().header
 
                 #expect(header.name == .contentDisposition)
                 #expect(header.value.rawValue == "inline")

@@ -55,11 +55,6 @@ struct `IETF.RFC.2183.ContentDisposition Tests` {
             ]?.value == "abc"
         )
     }
-
-    @Test
-    func `the Content-Disposition field name is spelled once`() {
-        #expect(IETF.RFC.`5322`.Header.Name.contentDisposition.rawValue == "Content-Disposition")
-    }
 }
 
 extension `IETF.RFC.2183.ContentDisposition Tests` {

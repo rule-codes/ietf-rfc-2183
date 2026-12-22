@@ -96,8 +96,8 @@
 
         @Test
         func `Header serializes the disposition and parses it as a 5322 value`() {
-            Self.record("IETF.RFC.`5322`.Header.init(_:)", expected: 81) {
-                do { Benchmark.consume(try IETF.RFC.`5322`.Header(Self.disposition)) } catch {}
+            Self.record("IETF.RFC.`2183`.ContentDisposition.header", expected: 81) {
+                do { Benchmark.consume(try Self.disposition.header) } catch {}
             }
         }
     }
