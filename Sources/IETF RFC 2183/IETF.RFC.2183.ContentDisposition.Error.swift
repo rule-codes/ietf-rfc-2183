@@ -7,3 +7,5 @@ extension IETF.RFC.`2183`.ContentDisposition {
         case emptyDispositionType
     }
 }
+
+extension IETF.RFC.`2183`.ContentDisposition.Error: Swift.Hashable {}

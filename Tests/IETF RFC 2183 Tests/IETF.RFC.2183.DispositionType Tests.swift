@@ -50,4 +50,11 @@ struct `IETF.RFC.2183.DispositionType Tests` {
             try IETF.RFC.`2183`.ParameterName("a=b")
         }
     }
+
+    @Test
+    func `types that differ only in case are one member of a set`() throws {
+        let types: Swift.Set<IETF.RFC.`2183`.DispositionType> = [.inline, try IETF.RFC.`2183`.DispositionType("INLINE")]
+
+        #expect(types.count == 1)
+    }
 }

@@ -182,4 +182,14 @@ extension `IETF.RFC.2183.ContentDisposition Tests` {
             }
         }
     }
+
+    @Test
+    func `the dates of a disposition are the dates of its parameters`() throws {
+        let modified = try IETF.RFC.`5322`.DateTime("Mon, 1 Jan 2024 12:00:00 +0000")
+        let read = try IETF.RFC.`5322`.DateTime("Tue, 2 Jan 2024 12:00:00 +0000")
+        let disposition = IETF.RFC.`2183`.ContentDisposition.attachment(modificationDate: modified, readDate: read)
+
+        #expect(disposition.modificationDate == modified)
+        #expect(disposition.readDate == read)
+    }
 }

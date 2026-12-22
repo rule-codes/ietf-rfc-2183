@@ -60,4 +60,9 @@ struct `IETF.RFC.2183.ParameterValue Tests` {
             try IETF.RFC.`2183`.ParameterValue("é")
         }
     }
+
+    @Test
+    func `a value describes itself as its text`() throws {
+        #expect(try IETF.RFC.`2183`.ParameterValue("a b").description == "a b")
+    }
 }

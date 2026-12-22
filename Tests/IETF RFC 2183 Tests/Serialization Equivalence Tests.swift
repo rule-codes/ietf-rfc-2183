@@ -28,6 +28,33 @@
             }
 
             @Test
+            func `parameters serialize every member in order, extensions sorted by name, through both verbs`() throws {
+                let date = try IETF.RFC.`5322`.DateTime("Mon, 1 Jan 2024 12:00:00 +0000")
+                let parameters = IETF.RFC.`2183`.Parameters(
+                    filename: try IETF.RFC.`2183`.Filename("a.txt"),
+                    creationDate: date,
+                    modificationDate: date,
+                    readDate: date,
+                    size: IETF.RFC.`2183`.Size(bytes: 7),
+                    name: try IETF.RFC.`2183`.ParameterValue("field"),
+                    extensionParameters: [
+                        try IETF.RFC.`2183`.ParameterName("x-b"): try IETF.RFC.`2183`.ParameterValue("2"),
+                        try IETF.RFC.`2183`.ParameterName("x-a"): try IETF.RFC.`2183`.ParameterValue("1"),
+                    ]
+                )
+                let expected =
+                    #"; filename="a.txt"; creation-date="\#(date)"; modification-date="\#(date)"; read-date="\#(date)"; size=7; name="field"; x-a="1"; x-b="2""#
+
+                var ascii: [ASCII.Code] = []
+                IETF.RFC.`2183`.Parameters.serialize(parameters, into: &ascii)
+                var bytes: [Byte] = []
+                IETF.RFC.`2183`.Parameters.serialize(parameters, into: &bytes)
+
+                #expect(ascii.map(\.byte) == [Byte](utf8: expected))
+                #expect(bytes == [Byte](utf8: expected))
+            }
+
+            @Test
             func `a quoted value escapes its quotation marks and backslashes`() {
                 let disposition = IETF.RFC.`2183`.ContentDisposition.formData(
                     name: .init(__unchecked: (), rawValue: #""a\b""#)

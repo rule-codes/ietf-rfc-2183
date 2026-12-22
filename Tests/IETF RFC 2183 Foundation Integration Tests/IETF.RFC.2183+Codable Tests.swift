@@ -76,4 +76,28 @@ struct `IETF.RFC.2183+Codable Tests` {
             try JSONDecoder().decode(IETF.RFC.`2183`.ParameterValue.self, from: Data(#""a\r\nb""#.utf8))
         }
     }
+
+    @Test
+    func `a parameter name codes as its text`() throws {
+        let name = try IETF.RFC.`2183`.ParameterName("x-token")
+
+        let encoded = try JSONEncoder().encode(name)
+
+        #expect(String(decoding: encoded, as: UTF8.self) == #""x-token""#)
+        #expect(try JSONDecoder().decode(IETF.RFC.`2183`.ParameterName.self, from: encoded) == name)
+    }
+
+    @Test
+    func `a content disposition without parameters decodes with none`() throws {
+        let decoded = try JSONDecoder().decode(IETF.RFC.`2183`.ContentDisposition.self, from: Data(#"{"type":"inline"}"#.utf8))
+
+        #expect(decoded == .inline())
+    }
+
+    @Test
+    func `parameters without extensions decode with none`() throws {
+        let decoded = try JSONDecoder().decode(IETF.RFC.`2183`.Parameters.self, from: Data("{}".utf8))
+
+        #expect(decoded == IETF.RFC.`2183`.Parameters())
+    }
 }

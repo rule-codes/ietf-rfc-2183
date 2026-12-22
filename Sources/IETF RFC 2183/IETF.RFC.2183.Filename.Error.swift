@@ -17,3 +17,5 @@ extension IETF.RFC.`2183`.Filename {
         case isAbsolutePath(String)
     }
 }
+
+extension IETF.RFC.`2183`.Filename.Error: Swift.Hashable {}

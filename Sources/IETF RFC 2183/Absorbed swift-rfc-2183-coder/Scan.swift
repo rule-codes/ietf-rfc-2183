@@ -36,11 +36,6 @@
             buffer.append(contentsOf: string.utf8.lazy.map { ASCII.Code($0) })
         }
 
-        static func isWhitespace(_ byte: Byte) -> Bool {
-            let code = byte.bitPattern
-            return code == 0x20 || code == 0x09
-        }
-
         static func isTokenCharacter(_ byte: Byte) -> Bool {
             let code: ASCII.Code
             do throws(ASCII.Code.Error) {

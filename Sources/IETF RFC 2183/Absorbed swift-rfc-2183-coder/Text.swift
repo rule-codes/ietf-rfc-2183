@@ -29,7 +29,7 @@
             _ disposition: IETF.RFC.`2183`.ContentDisposition,
             to write: (Substring) -> Void
         ) {
-            write(disposition.type.description[...])
+            write(Substring(disposition.type.description))
             render(disposition.parameters, to: write)
         }
 
@@ -52,7 +52,7 @@
             }
             if let size = parameters.size {
                 write("; size=")
-                write(String(size.bytes)[...])
+                write(Substring(String(size.bytes)))
             }
             if let name = parameters.name {
                 write("; name=")
@@ -62,7 +62,7 @@
                 $0.key.description < $1.key.description
             }) {
                 write("; ")
-                write(key.description[...])
+                write(Substring(key.description))
                 write("=")
                 quoted(value.value, to: write)
             }

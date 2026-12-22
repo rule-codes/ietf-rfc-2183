@@ -11,3 +11,5 @@ extension IETF.RFC.`2183`.ParameterName {
         case invalidCharacter(String, code: ASCII.Code)
     }
 }
+
+extension IETF.RFC.`2183`.ParameterName.Error: Swift.Hashable {}
