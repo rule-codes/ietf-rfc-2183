@@ -8,6 +8,10 @@
 
     extension Allocations {
         private static let disposition = IETF.RFC.`2183`.ContentDisposition(type: .attachment)
+        private static let form = IETF.RFC.`2183`.ContentDisposition.formData(
+            name: .init(__unchecked: (), rawValue: "upload"),
+            filename: .init(__unchecked: (), rawValue: "quarterly \"report\" of 2026.txt")
+        )
         // SAFETY: the counted suite is serialized; each test body empties the buffer it fills.
         nonisolated(unsafe) private static var bytes: [Byte] = {
             var made: [Byte] = []
@@ -36,7 +40,10 @@
 
         @Test
         func `ContentDisposition serializes into reserved bytes`() {
-            Self.record("IETF.RFC.`2183`.ContentDisposition.serialize(_:into:)", expected: 0) {
+            Self.record(
+                "IETF.RFC.`2183`.ContentDisposition.serialize(_: IETF.RFC.`2183`.ContentDisposition, into: inout Buffer) where Buffer.Element == Byte, Buffer: RangeReplaceableCollection",
+                expected: 0
+            ) {
                 Self.bytes.removeAll(keepingCapacity: true)
                 IETF.RFC.`2183`.ContentDisposition.serialize(Self.disposition, into: &Self.bytes)
                 Benchmark.consume(Self.bytes.count)
@@ -44,10 +51,37 @@
         }
 
         @Test
+        func `ContentDisposition with parameters serializes into reserved bytes`() {
+            Self.record(
+                "IETF.RFC.`2183`.ContentDisposition.serialize(_: IETF.RFC.`2183`.ContentDisposition, into: inout Buffer) where Buffer.Element == Byte, Buffer: RangeReplaceableCollection",
+                expected: 0
+            ) {
+                Self.bytes.removeAll(keepingCapacity: true)
+                IETF.RFC.`2183`.ContentDisposition.serialize(Self.form, into: &Self.bytes)
+                Benchmark.consume(Self.bytes.count)
+            }
+        }
+
+        @Test
         func `ContentDisposition serializes into reserved ASCII codes`() {
-            Self.record("IETF.RFC.`2183`.ContentDisposition.serialize(_:into:)", expected: 0) {
+            Self.record(
+                "IETF.RFC.`2183`.ContentDisposition.serialize(_: IETF.RFC.`2183`.ContentDisposition, into: inout Buffer) where Buffer.Element == ASCII.Code, Buffer: RangeReplaceableCollection",
+                expected: 0
+            ) {
                 Self.codes.removeAll(keepingCapacity: true)
                 IETF.RFC.`2183`.ContentDisposition.serialize(Self.disposition, into: &Self.codes)
+                Benchmark.consume(Self.codes.count)
+            }
+        }
+
+        @Test
+        func `ContentDisposition with parameters serializes into reserved ASCII codes`() {
+            Self.record(
+                "IETF.RFC.`2183`.ContentDisposition.serialize(_: IETF.RFC.`2183`.ContentDisposition, into: inout Buffer) where Buffer.Element == ASCII.Code, Buffer: RangeReplaceableCollection",
+                expected: 0
+            ) {
+                Self.codes.removeAll(keepingCapacity: true)
+                IETF.RFC.`2183`.ContentDisposition.serialize(Self.form, into: &Self.codes)
                 Benchmark.consume(Self.codes.count)
             }
         }

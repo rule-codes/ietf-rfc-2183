@@ -13,14 +13,14 @@
             _ value: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == ASCII.Code {
-            Scan.append(Text.render(value), into: &buffer)
+            Text.render(value) { Scan.append($0, into: &buffer) }
         }
 
         public static func serialize<Buffer: RangeReplaceableCollection>(
             _ value: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
-            Scan.append(Text.render(value), into: &buffer)
+            Text.render(value) { Scan.append($0, into: &buffer) }
         }
     }
 

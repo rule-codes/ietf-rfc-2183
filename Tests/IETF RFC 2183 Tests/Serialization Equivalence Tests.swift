@@ -28,6 +28,17 @@
             }
 
             @Test
+            func `a quoted value escapes its quotation marks and backslashes`() {
+                let disposition = IETF.RFC.`2183`.ContentDisposition.formData(
+                    name: .init(__unchecked: (), rawValue: #""a\b""#)
+                )
+                let expected = #"form-data; name="\"a\\b\"""#
+
+                #expect([Byte](disposition) == [Byte](utf8: expected))
+                #expect(disposition.description == expected)
+            }
+
+            @Test
             func `the scalar parameters serialize to their raw text`() throws {
                 #expect([Byte](IETF.RFC.`2183`.DispositionType.formData) == [Byte](utf8: "form-data"))
                 #expect([Byte](try IETF.RFC.`2183`.Filename("photo.jpg")) == [Byte](utf8: "photo.jpg"))

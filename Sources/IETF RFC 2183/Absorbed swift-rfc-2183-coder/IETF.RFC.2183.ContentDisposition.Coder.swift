@@ -36,7 +36,7 @@
         }
 
         public borrowing func serialize(_ output: Output, into buffer: inout Buffer) throws(Failure) {
-            Scan.append(Text.render(output), into: &buffer)
+            Text.render(output) { Scan.append($0, into: &buffer) }
         }
     }
 #endif
