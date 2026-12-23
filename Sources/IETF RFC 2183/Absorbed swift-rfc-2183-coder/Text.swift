@@ -5,6 +5,12 @@
     }
 
     extension Text {
+        static func isExtended(_ name: IETF.RFC.`2183`.ParameterName, _ value: IETF.RFC.`2183`.ParameterValue) -> Bool {
+            name.description.hasSuffix("*")
+                && !value.value.isEmpty
+                && value.value.utf8.allSatisfy { $0 > 0x20 && $0 < 0x7F && !"()<>@,;:\\\"/[]?=".utf8.contains($0) }
+        }
+
         static func quoted(_ value: String, to write: (Substring) -> Void) {
             write("\"")
             let bytes = value.utf8
@@ -64,7 +70,11 @@
                 write("; ")
                 write(Substring(key.description))
                 write("=")
-                quoted(value.value, to: write)
+                if isExtended(key, value) {
+                    write(Substring(value.value))
+                } else {
+                    quoted(value.value, to: write)
+                }
             }
         }
     }
