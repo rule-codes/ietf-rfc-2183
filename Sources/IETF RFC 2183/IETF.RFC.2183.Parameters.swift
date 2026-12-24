@@ -1,7 +1,9 @@
 public import IETF_RFC_5322
+import Product_Macro
 
 extension IETF.RFC.`2183` {
 
+    @Memberwise
     public struct Parameters: Hashable, Sendable {
 
         public var filename: Filename?
@@ -16,24 +18,6 @@ extension IETF.RFC.`2183` {
 
         public var name: ParameterValue?
 
-        public var extensionParameters: [ParameterName: ParameterValue]
-
-        public init(
-            filename: Filename? = nil,
-            creationDate: IETF.RFC.`5322`.DateTime? = nil,
-            modificationDate: IETF.RFC.`5322`.DateTime? = nil,
-            readDate: IETF.RFC.`5322`.DateTime? = nil,
-            size: Size? = nil,
-            name: ParameterValue? = nil,
-            extensionParameters: [ParameterName: ParameterValue] = [:]
-        ) {
-            self.filename = filename
-            self.creationDate = creationDate
-            self.modificationDate = modificationDate
-            self.readDate = readDate
-            self.size = size
-            self.name = name
-            self.extensionParameters = extensionParameters
-        }
+        public var extensionParameters: [ParameterName: ParameterValue] = [:]
     }
 }

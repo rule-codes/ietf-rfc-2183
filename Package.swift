@@ -64,11 +64,13 @@ let package = Package(
             url: "https://github.com/rule-codes/ietf-rfc-5322",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "IETF RFC 2183",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
