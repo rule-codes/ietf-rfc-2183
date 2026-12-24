@@ -38,8 +38,9 @@ extension IETF.RFC.`2183`.ContentDisposition.Fields {
         return result
     }
 
-    static func segments(_ text: String) -> [String] {
-        var segments: [String] = []
+    static func segments(_ text: String) -> (type: String, attributes: [String]) {
+        var type: String?
+        var attributes: [String] = []
         var current = ""
         var quoting = false
         var escaped = false
@@ -61,14 +62,19 @@ extension IETF.RFC.`2183`.ContentDisposition.Fields {
                 continue
             }
             if character == ";", !quoting {
-                segments.append(current)
+                if type == nil {
+                    type = current
+                } else {
+                    attributes.append(current)
+                }
                 current = ""
                 continue
             }
             current.append(character)
         }
-        segments.append(current)
-        return segments
+        guard let type else { return (current, []) }
+        attributes.append(current)
+        return (type, attributes)
     }
 
     static func attributes(_ segments: some Swift.Sequence<String>) -> [String: String] {

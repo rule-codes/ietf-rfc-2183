@@ -70,7 +70,7 @@ extension IETF.RFC.`2183`.ContentDisposition {
 
         let type: IETF.RFC.`2183`.DispositionType
         do throws(IETF.RFC.`2183`.DispositionType.Error) {
-            type = try IETF.RFC.`2183`.DispositionType(Fields.trimmed(segments[0]))
+            type = try IETF.RFC.`2183`.DispositionType(Fields.trimmed(segments.type))
         } catch {
             switch error {
             case .empty:
@@ -83,7 +83,7 @@ extension IETF.RFC.`2183`.ContentDisposition {
 
         self.init(
             type: type,
-            parameters: Fields.parameters(Fields.attributes(segments.dropFirst()))
+            parameters: Fields.parameters(Fields.attributes(segments.attributes))
         )
     }
 }

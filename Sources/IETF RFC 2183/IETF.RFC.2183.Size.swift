@@ -29,7 +29,11 @@ extension IETF.RFC.`2183`.Size {
 extension IETF.RFC.`2183`.Size {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(digits: string.utf8.lazy.map(Byte.init(bitPattern:)))
+        let text = String(string)
+        guard let value = Self.value(digits: text.utf8.lazy.map(Byte.init(bitPattern:))) else {
+            throw Error.invalidFormat(text)
+        }
+        self.init(__unchecked: value)
     }
 
     @inlinable
@@ -43,29 +47,22 @@ extension IETF.RFC.`2183`.Size {
         try self.init(string)
     }
 
-    init<Bytes: Swift::Collection>(digits bytes: Bytes) throws(Error)
-    where Bytes.Element == Byte {
-        guard !bytes.isEmpty else {
-            throw Error.invalidFormat("")
-        }
+    private static func value<Bytes: Swift::Collection<Byte>>(digits bytes: Bytes) -> Int? {
+        guard !bytes.isEmpty else { return nil }
         var value = 0
         for byte in bytes {
             let code: ASCII.Code
             do throws(ASCII.Code.Error) {
                 code = try ASCII.Code(byte)
             } catch {
-                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
+                return nil
             }
-            guard code.isDigit else {
-                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
-            }
+            guard code.isDigit else { return nil }
             let (shifted, high) = value.multipliedReportingOverflow(by: 10)
             let (sum, carry) = shifted.addingReportingOverflow(Int(byte.underlying &- 0x30))
-            guard !high, !carry else {
-                throw Error.invalidFormat(String(decoding: bytes, as: UTF8.self))
-            }
+            guard !high, !carry else { return nil }
             value = sum
         }
-        self.init(__unchecked: value)
+        return value
     }
 }
