@@ -1,5 +1,6 @@
 #if Coder
     public import ASCII
+    public import ASCII_Grammar
     public import Binary
 
     extension IETF.RFC.`2183`.Filename: ASCII.Parseable {}
