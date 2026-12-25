@@ -55,6 +55,7 @@ let package = Package(
             ]
         ),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main",
@@ -82,6 +83,7 @@ let package = Package(
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
         .target(

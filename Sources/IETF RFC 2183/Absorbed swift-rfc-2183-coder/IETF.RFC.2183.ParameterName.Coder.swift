@@ -23,7 +23,7 @@
 
         public borrowing func parse(_ input: inout Input) throws(Failure) -> Output {
             let start = input.checkpoint
-            let bytes = Scan.run(&input, while: Scan.isTokenCharacter)
+            let bytes = input.take(while: Scan.isTokenCharacter)
             do throws(Failure) {
                 return try IETF.RFC.`2183`.ParameterName(ascii: bytes)
             } catch {

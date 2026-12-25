@@ -23,7 +23,7 @@
 
         public borrowing func parse(_ input: inout Input) throws(Failure) -> Output {
             let start = input.checkpoint
-            let bytes = Scan.run(&input) { byte in
+            let bytes = input.take { byte in
                 let code = byte.bitPattern
                 return code != 0x3B && code != 0x0D && code != 0x0A
             }

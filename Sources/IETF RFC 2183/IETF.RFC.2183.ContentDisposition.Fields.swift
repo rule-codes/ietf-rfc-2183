@@ -1,4 +1,5 @@
 import IETF_RFC_5322
+import Standard_Library_Extensions
 
 extension IETF.RFC.`2183`.ContentDisposition {
     enum Fields {
@@ -6,15 +7,8 @@ extension IETF.RFC.`2183`.ContentDisposition {
 }
 
 extension IETF.RFC.`2183`.ContentDisposition.Fields {
-    static func trimmed(_ text: some StringProtocol) -> String {
-        var slice = Substring(text)
-        while let first = slice.first, first == " " || first == "\t" {
-            slice = slice.dropFirst()
-        }
-        while let last = slice.last, last == " " || last == "\t" {
-            slice = slice.dropLast()
-        }
-        return String(slice)
+    static func isPadding(_ character: Character) -> Bool {
+        character == " " || character == "\t"
     }
 
     static func unquoted(_ value: String) -> String {
@@ -81,9 +75,9 @@ extension IETF.RFC.`2183`.ContentDisposition.Fields {
         var raw: [String: String] = [:]
         for segment in segments {
             guard let equals = segment.firstIndex(of: "=") else { continue }
-            let key = trimmed(segment[..<equals]).lowercased()
+            let key = segment[..<equals].trimming(where: isPadding).lowercased()
             guard !key.isEmpty else { continue }
-            let value = trimmed(segment[segment.index(after: equals)...])
+            let value = String(segment[segment.index(after: equals)...].trimming(where: isPadding))
             guard !value.isEmpty else { continue }
             raw[key] = unquoted(value)
         }

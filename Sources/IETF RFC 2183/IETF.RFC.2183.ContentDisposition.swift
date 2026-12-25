@@ -1,6 +1,7 @@
 import ASCII
 public import Byte
 public import IETF_RFC_5322
+import Standard_Library_Extensions
 
 extension IETF.RFC.`2183` {
 
@@ -70,7 +71,9 @@ extension IETF.RFC.`2183`.ContentDisposition {
 
         let type: IETF.RFC.`2183`.DispositionType
         do throws(IETF.RFC.`2183`.DispositionType.Error) {
-            type = try IETF.RFC.`2183`.DispositionType(Fields.trimmed(segments.type))
+            type = try IETF.RFC.`2183`.DispositionType(
+                String(segments.type.trimming(where: Fields.isPadding))
+            )
         } catch {
             switch error {
             case .empty:
