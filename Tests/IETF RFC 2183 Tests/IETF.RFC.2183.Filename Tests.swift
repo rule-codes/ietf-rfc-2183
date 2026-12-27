@@ -46,4 +46,16 @@ struct `IETF.RFC.2183.Filename Tests` {
             try IETF.RFC.`2183`.Filename("bad\u{7}name.txt")
         }
     }
+
+    @Test
+    func `a filename outside US-ASCII is refused`() {
+        #expect(throws: IETF.RFC.`2183`.Filename.Error.notASCII("é.txt")) {
+            try IETF.RFC.`2183`.Filename("é.txt")
+        }
+    }
+
+    @Test
+    func `raw text that is no filename gives none`() {
+        #expect(IETF.RFC.`2183`.Filename(rawValue: "a/b.txt") == nil)
+    }
 }

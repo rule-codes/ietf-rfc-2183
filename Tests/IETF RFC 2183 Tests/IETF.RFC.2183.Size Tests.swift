@@ -34,4 +34,19 @@ struct `IETF.RFC.2183.Size Tests` {
             try IETF.RFC.`2183`.Size("1 024")
         }
     }
+
+    @Test(arguments: [0, 1, UInt(Int.max), UInt(Int.max) + 1, UInt.max - 1, UInt.max])
+    func `a size holds every count of octets, in a number and in digits`(count: UInt) throws {
+        #expect(IETF.RFC.`2183`.Size(bytes: Cardinal(count)).bytes.rawValue == count)
+        #expect(try IETF.RFC.`2183`.Size(count.description).bytes.rawValue == count)
+    }
+
+    @Test
+    func `a size past the largest count is refused`() {
+        let digits = "\(UInt.max)0"
+
+        #expect(throws: IETF.RFC.`2183`.Size.Error.invalidFormat(digits)) {
+            try IETF.RFC.`2183`.Size(digits)
+        }
+    }
 }

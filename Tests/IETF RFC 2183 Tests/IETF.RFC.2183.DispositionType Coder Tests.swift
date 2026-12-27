@@ -53,6 +53,14 @@
                 #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&encoded) == .formData)
                 #expect(encoded.isEmpty)
             }
+
+            @Test
+            func `the coder stops at a byte outside US-ASCII`() throws {
+                var input = [Byte](utf8: "inlineé")[...]
+
+                #expect(try IETF.RFC.`2183`.DispositionType.coder.parse(&input) == .inline)
+                #expect(input == [Byte](utf8: "é")[...])
+            }
         }
     }
 #endif

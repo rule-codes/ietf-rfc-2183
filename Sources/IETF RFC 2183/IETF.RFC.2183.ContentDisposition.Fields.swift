@@ -51,7 +51,7 @@ extension IETF.RFC.`2183`.ContentDisposition.Fields {
                 continue
             }
             if character == "\"" {
-                quoting.toggle()
+                quoting = !quoting
                 current.append(character)
                 continue
             }

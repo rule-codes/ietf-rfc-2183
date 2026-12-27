@@ -29,6 +29,23 @@ struct `IETF.RFC.2183+Codable Tests` {
     }
 
     @Test
+    func `the largest size codes and decodes`() throws {
+        let size = IETF.RFC.`2183`.Size(bytes: Cardinal(UInt.max))
+
+        let encoded = try JSONEncoder().encode(size)
+
+        #expect(String(decoding: encoded, as: UTF8.self) == UInt.max.description)
+        #expect(try JSONDecoder().decode(IETF.RFC.`2183`.Size.self, from: encoded) == size)
+    }
+
+    @Test
+    func `a size that is no whole number fails to decode`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(IETF.RFC.`2183`.Size.self, from: Data("1.5".utf8))
+        }
+    }
+
+    @Test
     func `a negative size is refused`() {
         #expect(throws: IETF.RFC.`2183`.Size.Error.negative(-1)) {
             try JSONDecoder().decode(IETF.RFC.`2183`.Size.self, from: Data("-1".utf8))
@@ -97,6 +114,42 @@ struct `IETF.RFC.2183+Codable Tests` {
     @Test
     func `parameters without extensions decode with none`() throws {
         let decoded = try JSONDecoder().decode(IETF.RFC.`2183`.Parameters.self, from: Data("{}".utf8))
+
+        #expect(decoded == IETF.RFC.`2183`.Parameters())
+    }
+
+    @Test
+    func `a content disposition codes under the names RFC 2183 gives its parameters`() throws {
+        let date = try IETF.RFC.`5322`.DateTime("Mon, 1 Jan 2024 12:00:00 +0000")
+        let disposition = IETF.RFC.`2183`.ContentDisposition(
+            type: .attachment,
+            parameters: .init(
+                filename: try IETF.RFC.`2183`.Filename("a.txt"),
+                creationDate: date,
+                modificationDate: date,
+                readDate: date,
+                size: IETF.RFC.`2183`.Size(bytes: 7),
+                name: try IETF.RFC.`2183`.ParameterValue("field"),
+                extensionParameters: [try IETF.RFC.`2183`.ParameterName("x-token"): try IETF.RFC.`2183`.ParameterValue("abc")]
+            )
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let coded = String(decoding: try encoder.encode(date), as: UTF8.self)
+
+        #expect(
+            String(decoding: try encoder.encode(disposition), as: UTF8.self)
+                == #"{"parameters":{"creation-date":\#(coded),"extension-parameters":{"x-token":"abc"},"filename":"a.txt","modification-date":\#(coded),"name":"field","read-date":\#(coded),"size":7},"type":"attachment"}"#
+        )
+        #expect(String(decoding: try encoder.encode(IETF.RFC.`2183`.ContentDisposition.inline()), as: UTF8.self) == #"{"parameters":{},"type":"inline"}"#)
+    }
+
+    @Test
+    func `a null parameter decodes as none`() throws {
+        let decoded = try JSONDecoder().decode(
+            IETF.RFC.`2183`.Parameters.self,
+            from: Data(#"{"filename":null,"extension-parameters":null}"#.utf8)
+        )
 
         #expect(decoded == IETF.RFC.`2183`.Parameters())
     }

@@ -11,6 +11,7 @@ struct `IETF.RFC.2183.DispositionType Tests` {
         let type = try IETF.RFC.`2183`.DispositionType("INLINE")
 
         #expect(type == .inline)
+        #expect(type != .attachment)
         #expect(type.description == "INLINE")
         #expect(IETF.RFC.`2183`.DispositionType(rawValue: "X-Custom")?.rawValue == "X-Custom")
         #expect(IETF.RFC.`2183`.DispositionType(rawValue: "x custom") == nil)
@@ -56,5 +57,15 @@ struct `IETF.RFC.2183.DispositionType Tests` {
         let types: Swift.Set<IETF.RFC.`2183`.DispositionType> = [.inline, try IETF.RFC.`2183`.DispositionType("INLINE")]
 
         #expect(types.count == 1)
+    }
+
+    @Test
+    func `a token outside US-ASCII is refused`() {
+        #expect(throws: IETF.RFC.`2183`.DispositionType.Error.notASCII("é")) {
+            try IETF.RFC.`2183`.DispositionType("é")
+        }
+        #expect(throws: IETF.RFC.`2183`.ParameterName.Error.notASCII("é")) {
+            try IETF.RFC.`2183`.ParameterName("é")
+        }
     }
 }

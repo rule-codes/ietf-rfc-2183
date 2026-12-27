@@ -34,6 +34,29 @@
                 #expect(try IETF.RFC.`2183`.Size.coder.parse(&input).bytes == 42)
                 #expect(input == [Byte](utf8: "; name=\"x\"")[...])
             }
+
+            @Test
+            func `a refused size restores the cursor`() {
+                let digits = "\(UInt.max)0"
+                let field = [Byte](utf8: digits + "; name=x")
+                var input = field[...]
+
+                #expect(throws: IETF.RFC.`2183`.Size.Error.invalidFormat(digits)) {
+                    try IETF.RFC.`2183`.Size.coder.parse(&input)
+                }
+                #expect(input == field[...])
+            }
+
+            @Test
+            func `the coder reads the digits 0 and 9`() throws {
+                var input = [Byte](utf8: "9/0:")[...]
+
+                #expect(try IETF.RFC.`2183`.Size.coder.parse(&input).bytes == 9)
+                #expect(input == [Byte](utf8: "/0:")[...])
+                input = input.dropFirst()
+                #expect(try IETF.RFC.`2183`.Size.coder.parse(&input).bytes == 0)
+                #expect(input == [Byte](utf8: ":")[...])
+            }
         }
     }
 #endif

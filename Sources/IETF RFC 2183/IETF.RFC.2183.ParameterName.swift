@@ -6,7 +6,7 @@ extension IETF.RFC.`2183` {
 
         public let rawValue: String
 
-        public init(
+        init(
             __unchecked: (),
             rawValue: String
         ) {

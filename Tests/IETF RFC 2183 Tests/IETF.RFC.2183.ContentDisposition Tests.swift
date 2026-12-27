@@ -154,6 +154,71 @@ extension `IETF.RFC.2183.ContentDisposition Tests` {
         }
 
         @Test
+        func `reads the modification and read dates`() throws {
+            let modified = "Mon, 1 Jan 2024 12:00:00 +0000"
+            let read = "Tue, 2 Jan 2024 12:00:00 +0000"
+            let disposition = try IETF.RFC.`2183`.ContentDisposition(
+                #"attachment; modification-date="\#(modified)"; read-date="\#(read)""#
+            )
+
+            #expect(disposition.modificationDate == (try IETF.RFC.`5322`.DateTime(modified)))
+            #expect(disposition.readDate == (try IETF.RFC.`5322`.DateTime(read)))
+            #expect(disposition.creationDate == nil)
+            #expect(disposition.parameters.extensionParameters.isEmpty)
+        }
+
+        @Test(arguments: ["creation-date=soon", "modification-date=soon", "read-date=soon", "size=many"])
+        func `a date or size that does not read is dropped`(parameter: String) throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition("attachment; \(parameter)")
+
+            #expect(disposition == .attachment())
+        }
+
+        @Test(arguments: ["x-token", "=abc", " =abc", "x-token=", "x-token= ", ""])
+        func `a parameter without a name or a value is skipped`(parameter: String) throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition("inline; \(parameter); size=1")
+
+            #expect(disposition.size?.bytes == 1)
+            #expect(disposition.parameters.extensionParameters.isEmpty)
+        }
+
+        @Test
+        func `spaces and tabs around a type, a name and a value are left out`() throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition(" \tinline\t ;\tname \t=\t field ")
+
+            #expect(
+                disposition
+                    == IETF.RFC.`2183`.ContentDisposition(
+                        type: .inline,
+                        parameters: .init(name: try IETF.RFC.`2183`.ParameterValue("field"))
+                    )
+            )
+        }
+
+        @Test(arguments: [(#""""#, ""), (#"""#, #"""#), (#"a"b""#, #"a"b""#), (#""a"b"#, #""a"b"#)])
+        func `a value loses its quotation marks only as a pair around it`(written: String, read: String) throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition("form-data; name=\(written)")
+
+            #expect(disposition.name?.value == read)
+        }
+
+        @Test
+        func `RFC 822 §3.3: a quoted-pair keeps its second character`() throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition(#"form-data; name="a\\\";b"; size=1"#)
+
+            #expect(disposition.name?.value == #"a\";b"#)
+            #expect(disposition.size?.bytes == 1)
+        }
+
+        @Test
+        func `a backslash outside a quoted string does not escape`() throws {
+            let disposition = try IETF.RFC.`2183`.ContentDisposition(#"form-data; name=a\; size=1"#)
+
+            #expect(disposition.name?.value == #"a\"#)
+            #expect(disposition.size?.bytes == 1)
+        }
+
+        @Test
         func `an empty disposition type is refused`() {
             #expect(throws: IETF.RFC.`2183`.ContentDisposition.Error.emptyDispositionType) {
                 try IETF.RFC.`2183`.ContentDisposition(#"; filename="x.txt""#)

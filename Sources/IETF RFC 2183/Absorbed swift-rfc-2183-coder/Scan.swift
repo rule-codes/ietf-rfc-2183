@@ -17,7 +17,7 @@
             _ string: some StringProtocol,
             into buffer: inout Buffer
         ) {
-            buffer.append(contentsOf: string.utf8.lazy.map { ASCII.Code($0) })
+            buffer.append(contentsOf: string.utf8.lazy.map { ASCII.Code($0 & 0x7F) })
         }
 
         static func isTokenCharacter(_ byte: Byte) -> Bool {

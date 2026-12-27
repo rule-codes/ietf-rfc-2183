@@ -88,6 +88,25 @@
                     try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)
                 }
             }
+
+            @Test
+            func `a refused field restores the cursor`() {
+                let field = [Byte](utf8: "in line\r\n")
+                var input = field[...]
+
+                #expect(throws: IETF.RFC.`2183`.ContentDisposition.Error.invalidFormat("in line")) {
+                    try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input)
+                }
+                #expect(input == field[...])
+            }
+
+            @Test(arguments: ["\r", "\n"])
+            func `a lone CR or LF ends the field`(ending: String) throws {
+                var input = [Byte](utf8: "inline" + ending)[...]
+
+                #expect(try IETF.RFC.`2183`.ContentDisposition.coder.parse(&input) == .inline())
+                #expect(input == [Byte](utf8: ending)[...])
+            }
         }
     }
 #endif

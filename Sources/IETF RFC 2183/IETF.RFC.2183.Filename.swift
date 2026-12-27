@@ -7,7 +7,7 @@ extension IETF.RFC.`2183` {
 
         public let rawValue: String
 
-        public init(
+        init(
             __unchecked: (),
             rawValue: String
         ) {
@@ -91,10 +91,6 @@ extension IETF.RFC.`2183`.Filename {
 
         guard !bytes.contains(slash), !bytes.contains(backslash) else {
             throw Error.containsPathSeparator(value)
-        }
-
-        guard bytes.first != slash, bytes.first != backslash else {
-            throw Error.isAbsolutePath(value)
         }
 
         self.init(__unchecked: (), rawValue: value)

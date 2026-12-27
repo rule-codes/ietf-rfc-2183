@@ -41,5 +41,17 @@
 
             #expect(disposition.description == "attachment; x*=\"a; b\"")
         }
+
+        @Test(arguments: [("", #"x*="""#), ("a b", #"x*="a b""#), ("!~", "x*=!~")])
+        func `an extended value goes unquoted only where it is a token`(text: String, written: String) throws {
+            let name = try IETF.RFC.`2183`.ParameterName("x*")
+            let value = try IETF.RFC.`2183`.ParameterValue(text)
+            let disposition = IETF.RFC.`2183`.ContentDisposition(
+                type: .inline,
+                parameters: .init(extensionParameters: [name: value])
+            )
+
+            #expect(disposition.description == "inline; \(written)")
+        }
     }
 #endif

@@ -7,7 +7,7 @@
 
     extension IETF.RFC.`2183`.Size: Swift::RawRepresentable {
 
-        public var rawValue: String { String(bytes) }
+        public var rawValue: String { bytes.description }
 
         public init?(rawValue: String) {
             do throws(IETF.RFC.`2183`.Size.Error) {

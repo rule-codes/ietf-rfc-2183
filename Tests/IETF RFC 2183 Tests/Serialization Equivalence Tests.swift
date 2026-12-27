@@ -55,9 +55,9 @@
             }
 
             @Test
-            func `a quoted value escapes its quotation marks and backslashes`() {
+            func `a quoted value escapes its quotation marks and backslashes`() throws {
                 let disposition = IETF.RFC.`2183`.ContentDisposition.formData(
-                    name: .init(__unchecked: (), rawValue: #""a\b""#)
+                    name: try IETF.RFC.`2183`.ParameterValue(#""a\b""#)
                 )
                 let expected = #"form-data; name="\"a\\b\"""#
 

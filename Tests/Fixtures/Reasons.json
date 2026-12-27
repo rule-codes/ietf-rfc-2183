@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/IETF RFC 2183/Absorbed swift-rfc-2183-coder/Scan.swift append call",
+    "digest": "e8ae684ff870d5e1-5138f7331d7e4128",
+    "claim": "safe",
+    "reason": "$0 & 0x7F is below 0x80 for every byte, and that is all that ASCII.Code(_: UInt8) asks of its byte. The mask changes no byte that is written: init(__unchecked:rawValue:) of DispositionType, Filename, ParameterName and ParameterValue is internal, and every caller passes a literal or text that validate(_:) or Token.validate(_:) read as ASCII.",
+    "writer": 10152
+  }
+]

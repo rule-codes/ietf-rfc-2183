@@ -1,20 +1,13 @@
-import ASCII
 public import Byte
 
 extension IETF.RFC.`2183` {
 
     public struct Size: Hashable, Sendable, Comparable {
 
-        public let bytes: Int
-
-        init(__unchecked bytes: Int) {
-            self.bytes = bytes
-        }
+        public let bytes: Cardinal
 
         public init(bytes: Cardinal) {
-            let count = Int(bitPattern: bytes)
-            precondition(count >= 0, "a size above Int.max octets")
-            self.init(__unchecked: count)
+            self.bytes = bytes
         }
     }
 }
@@ -30,10 +23,10 @@ extension IETF.RFC.`2183`.Size {
 
     public init(_ string: some StringProtocol) throws(Error) {
         let text = String(string)
-        guard let value = Self.value(digits: text.utf8.lazy.map(Byte.init(bitPattern:))) else {
+        guard let bytes = Cardinal(text) else {
             throw Error.invalidFormat(text)
         }
-        self.init(__unchecked: value)
+        self.init(bytes: bytes)
     }
 
     @inlinable
@@ -45,24 +38,5 @@ extension IETF.RFC.`2183`.Size {
     @usableFromInline
     init(validating string: String) throws(Error) {
         try self.init(string)
-    }
-
-    private static func value<Bytes: Swift::Collection<Byte>>(digits bytes: Bytes) -> Int? {
-        guard !bytes.isEmpty else { return nil }
-        var value = 0
-        for byte in bytes {
-            let code: ASCII.Code
-            do throws(ASCII.Code.Error) {
-                code = try ASCII.Code(byte)
-            } catch {
-                return nil
-            }
-            guard code.isDigit else { return nil }
-            let (shifted, high) = value.multipliedReportingOverflow(by: 10)
-            let (sum, carry) = shifted.addingReportingOverflow(Int(byte.underlying &- 0x30))
-            guard !high, !carry else { return nil }
-            value = sum
-        }
-        return value
     }
 }

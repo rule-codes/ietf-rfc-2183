@@ -13,15 +13,15 @@
 
         static func quoted(_ value: String, to write: (Substring) -> Void) {
             write("\"")
-            let bytes = value.utf8
-            var start = bytes.startIndex
-            for index in bytes.indices
-            where bytes[index] == UInt8(ascii: "\"") || bytes[index] == UInt8(ascii: "\\") {
-                write(value[start..<index])
-                write("\\")
-                start = index
+            let quote = UInt8(ascii: "\"")
+            let backslash = UInt8(ascii: "\\")
+            var rest = value.utf8[...]
+            while let index = rest.firstIndex(where: { $0 == quote || $0 == backslash }) {
+                write(Substring(rest[..<index]))
+                write(rest[index] == quote ? "\\\"" : "\\\\")
+                rest = rest[rest.index(after: index)...]
             }
-            write(value[start...])
+            write(Substring(rest))
             write("\"")
         }
 
@@ -58,7 +58,7 @@
             }
             if let size = parameters.size {
                 write("; size=")
-                write(Substring(String(size.bytes)))
+                write(Substring(size.bytes.description))
             }
             if let name = parameters.name {
                 write("; name=")

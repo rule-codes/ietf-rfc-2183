@@ -59,6 +59,14 @@
                 #expect(try IETF.RFC.`2183`.Filename.coder.parse(&encoded) == filename)
                 #expect(encoded.isEmpty)
             }
+
+            @Test(arguments: ["\r", "\n", ";"])
+            func `CR, LF and a semicolon each end the filename`(ending: String) throws {
+                var input = [Byte](utf8: "a.txt" + ending)[...]
+
+                #expect(try IETF.RFC.`2183`.Filename.coder.parse(&input).rawValue == "a.txt")
+                #expect(input == [Byte](utf8: ending)[...])
+            }
         }
     }
 #endif

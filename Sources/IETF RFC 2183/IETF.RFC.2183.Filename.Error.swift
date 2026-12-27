@@ -13,8 +13,6 @@ extension IETF.RFC.`2183`.Filename {
         case containsPathTraversal(String)
 
         case containsPathSeparator(String)
-
-        case isAbsolutePath(String)
     }
 }
 

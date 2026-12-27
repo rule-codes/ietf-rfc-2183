@@ -6,7 +6,22 @@
     import Testing
 
     @Suite
-    struct `IETF.RFC.2183.ParameterName Tests` {}
+    struct `IETF.RFC.2183.ParameterName Tests` {
+
+        @Test
+        func `an empty name is refused`() {
+            #expect(throws: IETF.RFC.`2183`.ParameterName.Error.empty) {
+                try IETF.RFC.`2183`.ParameterName("")
+            }
+        }
+
+        @Test
+        func `names that differ only in case are one member of a set`() throws {
+            let names: Swift.Set<IETF.RFC.`2183`.ParameterName> = [.filename, try IETF.RFC.`2183`.ParameterName("FileName")]
+
+            #expect(names.count == 1)
+        }
+    }
 
     extension `IETF.RFC.2183.ParameterName Tests` {
         @Suite

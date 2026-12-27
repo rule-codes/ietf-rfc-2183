@@ -22,14 +22,7 @@
         public typealias Failure = IETF.RFC.`2183`.DispositionType.Error
 
         public borrowing func parse(_ input: inout Input) throws(Failure) -> Output {
-            let start = input.checkpoint
-            let bytes = input.take(while: Scan.isTokenCharacter)
-            do throws(Failure) {
-                return try IETF.RFC.`2183`.DispositionType(ascii: bytes)
-            } catch {
-                input.seek(to: start)
-                throw error
-            }
+            try IETF.RFC.`2183`.DispositionType(ascii: input.take(while: Scan.isTokenCharacter))
         }
 
         public borrowing func serialize(_ output: Output, into buffer: inout Buffer) throws(Failure) {
