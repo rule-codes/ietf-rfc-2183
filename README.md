@@ -1,16 +1,26 @@
 # ietf-rfc-2183
 
+An independent implementation of IETF RFC 2183. Not affiliated with, endorsed by or certified by the IETF.
+
 Use this package when you read or write a Content-Disposition header field, for a MIME attachment, an inline part or a form field.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-2183", branch: "main")`
 - `.product(name: "IETF RFC 2183", package: "ietf-rfc-2183")`
 - `.product(name: "IETF RFC 2183 Foundation Integration", package: "ietf-rfc-2183")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
