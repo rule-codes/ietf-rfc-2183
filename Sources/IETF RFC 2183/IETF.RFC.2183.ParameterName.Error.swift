@@ -2,7 +2,7 @@ public import ASCII
 
 extension IETF.RFC.`2183`.ParameterName {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case empty
 

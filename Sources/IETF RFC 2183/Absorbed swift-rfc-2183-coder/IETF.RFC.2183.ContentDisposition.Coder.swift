@@ -39,4 +39,8 @@
             Text.render(output) { Scan.append($0, into: &buffer) }
         }
     }
+
+    extension IETF.RFC.`2183`.ContentDisposition.Coder: Swift.Sendable where Input: Swift.Sendable, Buffer: Swift.Sendable {}
+    extension IETF.RFC.`2183`.ContentDisposition.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`2183`.ContentDisposition.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif

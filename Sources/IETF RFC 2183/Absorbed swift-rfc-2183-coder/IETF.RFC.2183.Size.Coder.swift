@@ -39,4 +39,8 @@
             Scan.append(output.bytes.description, into: &buffer)
         }
     }
+
+    extension IETF.RFC.`2183`.Size.Coder: Swift.Sendable where Input: Swift.Sendable, Buffer: Swift.Sendable {}
+    extension IETF.RFC.`2183`.Size.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`2183`.Size.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif
