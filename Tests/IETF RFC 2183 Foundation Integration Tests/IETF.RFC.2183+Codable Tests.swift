@@ -30,7 +30,7 @@ struct `IETF.RFC.2183+Codable Tests` {
 
     @Test
     func `the largest size codes and decodes`() throws {
-        let size = IETF.RFC.`2183`.Size(bytes: Cardinal(UInt.max))
+        let size = IETF.RFC.`2183`.Size(bytes: Cardinal.max)
 
         let encoded = try JSONEncoder().encode(size)
 
